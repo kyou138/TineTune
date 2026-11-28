@@ -1,7 +1,7 @@
 # ▼ 이 한 줄만 본인 GitHub 아이디/저장소 이름으로 바꾸세요
 backend:
   name: github
-  repo: lWASHl/tintune
+  repo: kyou138/tintune
   branch: main
 
 media_folder: images/uploads
