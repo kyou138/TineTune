@@ -1,0 +1,103 @@
+# ▼ 이 한 줄만 본인 GitHub 아이디/저장소 이름으로 바꾸세요
+backend:
+  name: github
+  repo: 내아이디/tintune
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: gallery
+    label: 갤러리
+    files:
+      - name: gallery
+        label: 그림 목록
+        file: content/gallery.json
+        format: json
+        fields:
+          - name: items
+            label: 그림
+            label_singular: 그림
+            widget: list
+            summary: "{{fields.title}} · {{fields.date}}"
+            fields:
+              - { name: image, label: 그림 파일, widget: image }
+              - { name: title, label: 제목, widget: string }
+              - name: category
+                label: 분류
+                widget: select
+                default: both
+                options:
+                  - { label: 틴튠, value: both }
+                  - { label: 틴, value: tin }
+                  - { label: 튠, value: tune }
+                  - { label: AU · IF, value: au }
+                  - { label: 세션, value: session }
+              - { name: date, label: 그린 날짜, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+              - { name: description, label: 설명, widget: text, required: false }
+              - { name: public, label: 공개, widget: boolean, default: true, hint: 끄면 홈페이지에 안 보임 }
+
+  - name: novels
+    label: 소설
+    files:
+      - name: novels
+        label: 소설 목록
+        file: content/novels.json
+        format: json
+        fields:
+          - name: items
+            label: 소설
+            label_singular: 소설
+            widget: list
+            summary: "{{fields.title}} · {{fields.date}}"
+            fields:
+              - { name: title, label: 제목, widget: string }
+              - name: category
+                label: 분류
+                widget: select
+                default: daily
+                options:
+                  - { label: 일상 소설, value: daily }
+                  - { label: 세션 후속 단편, value: after }
+                  - { label: AU · IF, value: au }
+              - { name: date, label: 쓴 날짜, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+              - { name: summary, label: 한 줄 소개, widget: string, required: false }
+              - { name: body, label: 본문, widget: text }
+              - { name: public, label: 공개, widget: boolean, default: true, hint: 끄면 홈페이지에 안 보임 }
+
+  - name: site
+    label: 대표·프로필 사진
+    files:
+      - name: site
+        label: 사진 설정
+        file: content/site.json
+        format: json
+        fields:
+          - name: hero
+            label: 대표 사진
+            widget: object
+            required: false
+            fields:
+              - { name: photo, label: 사진, widget: image, required: false, hint: 비우면 기본 그림 }
+              - { name: zoom, label: "확대 (%)", widget: number, value_type: int, min: 100, max: 300, default: 100, required: false }
+              - { name: x, label: "가로 위치 (0 왼쪽 ~ 100 오른쪽)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
+              - { name: y, label: "세로 위치 (0 위 ~ 100 아래)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
+          - name: tin
+            label: 틴 프로필 사진
+            widget: object
+            required: false
+            fields:
+              - { name: photo, label: 사진, widget: image, required: false, hint: 비우면 기본 그림 }
+              - { name: zoom, label: "확대 (%)", widget: number, value_type: int, min: 100, max: 300, default: 100, required: false }
+              - { name: x, label: "가로 위치 (0 왼쪽 ~ 100 오른쪽)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
+              - { name: y, label: "세로 위치 (0 위 ~ 100 아래)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
+          - name: tune
+            label: 튠 프로필 사진
+            widget: object
+            required: false
+            fields:
+              - { name: photo, label: 사진, widget: image, required: false, hint: 비우면 기본 그림 }
+              - { name: zoom, label: "확대 (%)", widget: number, value_type: int, min: 100, max: 300, default: 100, required: false }
+              - { name: x, label: "가로 위치 (0 왼쪽 ~ 100 오른쪽)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
+              - { name: y, label: "세로 위치 (0 위 ~ 100 아래)", widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }

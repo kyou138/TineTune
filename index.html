@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>틴 &amp; 튠</title>
+<meta name="description" content="오클랜드 피드먼트 킹스턴 애비뉴, 틴과 튠의 그림과 소설 기록">
+<meta property="og:title" content="틴 &amp; 튠">
+<meta property="og:description" content="틴과 튠의 그림과 소설 기록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 밤의 정육점 간판 아래 붙여 둔 두 사람의 기록장. 조용하고 낡은 톤
+   IDEA: 킹스턴 애비뉴 정육점 쇼윈도와 가게 장부
+   PICTURE: 첫 화면 오른쪽, 불 켜진 정육점 가게 앞 풍경(SVG)
+   COLOUR and TYPE: 탄 갈색 밤 배경, 바랜 종이색 글, 핏빛 버튼, 황동 강조 / 나눔명조 + Noto Sans KR
+   LAYOUT: 상단 메뉴, 화면 전환(홈·갤러리·소설·관리), 1200px 폭, 600px 아래는 한 줄로 */
+:root{color-scheme:dark;--bg:#14100E;--panel:#1E1815;--deep:#2A211D;--line:#3A2E27;--ink:#EDE3D1;--soft:#D6CAB4;--mute:#B3A58F;--red:#8E2A22;--red2:#A3352C;--brass:#C9A24B;--paper:#F5EBDA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',sans-serif;overflow-x:clip}
+a{color:var(--brass);text-decoration:none}a:hover{color:#E6C877}
+h1,h2,h3{font-family:'Nanum Myeongjo',serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(20,16,14,.94);backdrop-filter:blur(6px);z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:22px;color:var(--ink);letter-spacing:.06em}
+.menu{display:flex;flex-wrap:wrap;gap:0 24px}.menu a{color:var(--ink);padding:12px 0;font-weight:500;font-size:15px}
+.menu a[aria-current=page]{color:var(--brass)}.menu a.own{color:var(--mute)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.kick{margin:0;font-size:13px;color:var(--brass);font-weight:700;letter-spacing:.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:2px;font-weight:700;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--paper)}.btn.red:hover{background:var(--red2)}
+.btn.line{border-color:var(--brass);color:var(--brass)}.btn.sm{min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(52px,8vw,88px)}
+.hero p.lead{font-size:18px;color:var(--soft);max-width:30em;margin:20px 0 28px}
+.scene{width:100%;height:auto;display:block}
+.sec-h{display:flex;align-items:center;gap:20px;margin-bottom:32px}.sec-h h2{font-size:36px}.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);padding:28px}
+.card .top{display:flex;gap:20px;align-items:flex-end;margin-bottom:22px}
+.card .face{width:120px;aspect-ratio:3/4;flex:none;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+.card .face svg,.card .face img{width:100%;height:100%;display:block;object-fit:cover}
+.heroPic{aspect-ratio:560/440;overflow:hidden;background:var(--deep)}.heroPic img,.heroPic svg{width:100%;height:100%;display:block;object-fit:cover}
+.ov .box.cropbox{display:flex;flex-direction:column;gap:14px;padding:24px;width:min(560px,100%)}.cropbox h2{font-size:22px}
+.cframe{position:relative;width:100%;background:#0d0a09;touch-action:none;cursor:grab;outline:1px solid var(--brass)}.cframe:active{cursor:grabbing}.cframe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.linkbox{display:flex;gap:8px}.linkbox input{flex:1}
+.facebar{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 18px}.facebar[hidden]{display:none}
+.facebar .btn{position:relative;overflow:hidden}.facebar input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.card h3{font-size:46px}.card .role{margin:6px 0 0;color:var(--soft);font-size:15px}
+dl.spec{margin:0;display:grid;grid-template-columns:5.5em 1fr;gap:10px 16px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
+dl.spec dt{color:var(--mute)}dl.spec dd{margin:0}
+.facts{margin-top:28px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.facts div{padding:20px 24px;border-right:1px solid var(--line)}.facts div:last-child{border-right:0}
+.facts small{display:block;color:var(--mute);font-size:13px}.facts b{font-weight:500;font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px}
+.row-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}.row-h h2{font-size:26px}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{padding:0;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:flex;flex-direction:column;text-align:left;width:100%}
+.tile img,.tile .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--deep)}
+.tile .cap{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;font-size:13px}.tile .cap span:last-child{color:var(--mute);flex:none}
+.tile:hover{border-color:var(--brass)}
+.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nlist li{border-bottom:1px solid var(--line)}
+.nitem{display:flex;flex-direction:column;gap:4px;width:100%;padding:16px 14px;border:0;border-left:3px solid transparent;background:transparent;text-align:left;cursor:pointer;color:var(--ink)}
+.nitem.on{border-left-color:var(--red);background:var(--panel)}
+.nitem .k{font-size:12px;color:var(--brass);font-weight:700}.nitem .t{font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:19px}.nitem .m{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;padding:28px;border:1px dashed var(--line);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;cursor:pointer;border-radius:2px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--paper);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.page-h{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:28px}.page-h h1{font-size:clamp(40px,6vw,56px)}
+.reader-wrap{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:36px;align-items:start}
+.reader{background:var(--panel);border:1px solid var(--line)}
+.reader .bar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.reader article{max-width:680px;margin:0 auto;padding:48px 28px}
+.reader article h2{font-size:clamp(30px,4vw,40px);text-align:center}
+.reader .orn{width:40px;height:1px;background:var(--brass);margin:24px auto 32px}
+.body{font-family:'Nanum Myeongjo',serif;line-height:2;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.reader .foot{display:flex;justify-content:space-between;gap:12px;padding:14px 28px;border-top:1px solid var(--line)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=date],input[type=search],select,textarea{min-height:46px;padding:10px 14px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:16px;border-radius:2px;width:100%}
+textarea{resize:vertical;line-height:1.8}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+form.card{display:flex;flex-direction:column;gap:16px}form.card h2{font-size:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drop{min-height:150px;border:1px dashed #5A4A3E;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;color:var(--soft);padding:16px;cursor:pointer;position:relative}
+.drop.over{border-color:var(--brass);background:var(--deep)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:var(--ink)}.check input{width:18px;height:18px;accent-color:var(--red)}
+.msg{font-size:14px;color:var(--brass);min-height:1.4em;margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-weight:500;color:var(--mute);background:var(--panel)}
+th,td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:middle}td .acts{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+.status{padding:10px 0;font-size:14px;color:var(--brass)}
+.ov{position:fixed;inset:0;background:rgba(10,8,7,.92);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.ov[hidden]{display:none}
+.box{background:var(--panel);border:1px solid var(--line);max-width:min(1100px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px)}
+.box .pic{background:#0d0a09;display:flex;align-items:center;justify-content:center;min-height:300px}.box .pic img{max-width:100%;max-height:82vh;display:block}
+.box .side{padding:24px;display:flex;flex-direction:column;gap:14px}.box .side h2{font-size:24px}
+.ask .box{display:block;max-width:420px;padding:28px}.ask p{margin:0 0 20px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--mute)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:860px){.hero,.reader-wrap,.box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.card .face{width:90px}.card h3{font-size:36px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{opacity:.82}}}
+
+.ph-img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="주 메뉴">
+<a class="logo" href="#home">TIN · TUNE</a>
+<div class="menu"><a href="#home" data-v="home">프로필</a><a href="#gallery" data-v="gallery">갤러리</a><a href="#novels" data-v="novels">소설</a><button type="button" class="btn sm" id="copyHere" style="margin:4px 0">이 화면 링크 복사</button></div>
+</nav><div class="status" id="status" role="status" hidden></div></div></header>
+
+<main>
+<section id="v-home" class="view">
+<div class="band"><div class="wrap hero">
+<div>
+<p class="kick">Oakland · Piedmont · Kingston Ave.</p>
+<h1 style="margin-top:16px">틴 &amp; 튠</h1>
+<p class="lead">킹스턴 애비뉴에서 정육점을 꾸리며 함께 사는 두 청부업자의 기록. 그림과 소설, 세션의 흔적을 한 곳에 모아 둡니다.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn red" href="#gallery">갤러리 보기</a><a class="btn line" href="#novels">소설 읽기</a></div>
+</div>
+<div class="heroPic" id="face-hero"><svg class="scene" viewBox="0 0 560 440" role="img" aria-label="밤에 불이 켜진 정육점 가게 앞">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E0B0A"/><stop offset="1" stop-color="#211814"/></linearGradient>
+<radialGradient id="lamp" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#F2C46A"/><stop offset=".6" stop-color="#B9772F"/><stop offset="1" stop-color="#5C3218"/></radialGradient>
+<pattern id="aw" width="40" height="60" patternUnits="userSpaceOnUse"><rect width="20" height="60" fill="#8E2A22"/><rect x="20" width="20" height="60" fill="#E2D3B8"/></pattern></defs>
+<rect width="560" height="440" fill="url(#sky)"/>
+<circle cx="470" cy="62" r="26" fill="#E9DFCC" opacity=".85"/><circle cx="481" cy="55" r="24" fill="#14100E"/>
+<rect x="40" y="70" width="480" height="330" fill="#2E2420"/><rect x="40" y="70" width="480" height="10" fill="#3C2F29"/>
+<rect x="66" y="96" width="428" height="62" fill="#1A1412" stroke="#C9A24B" stroke-width="3"/>
+<text x="280" y="138" text-anchor="middle" font-family="Nanum Myeongjo, serif" font-weight="800" font-size="34" fill="#C9A24B" letter-spacing="6">TIN · TUNE</text>
+<text x="280" y="152" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9" fill="#B3A58F" letter-spacing="5">BUTCHER</text>
+<path d="M50 168h460l-14 34H64z" fill="url(#aw)"/>
+<path d="M64 202q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 22 0q11 14 14 0z" fill="#8E2A22"/>
+<rect class="glow" x="78" y="222" width="270" height="150" fill="url(#lamp)"/>
+<g fill="#3A1712"><path d="M120 230v18"/><rect x="118" y="228" width="4" height="22"/><path d="M106 250q14-6 28 0l-4 54q-10 8-20 0z"/><rect x="178" y="228" width="4" height="22"/><path d="M164 250q16-4 32 2l-6 40q-10 10-22 2z"/><rect x="238" y="228" width="4" height="22"/><path d="M226 250q14-4 28 0l-2 64q-12 6-24 0z"/><rect x="296" y="228" width="4" height="22"/><path d="M284 250q14-6 28 0l-4 46q-10 8-20 0z"/></g>
+<rect x="78" y="340" width="270" height="32" fill="#4A2B1C" opacity=".8"/><rect x="78" y="222" width="270" height="150" fill="none" stroke="#1A1412" stroke-width="6"/>
+<rect x="378" y="222" width="104" height="178" fill="#1A1412"/><rect x="390" y="236" width="80" height="70" fill="url(#lamp)" opacity=".55"/><circle cx="462" cy="330" r="4" fill="#C9A24B"/>
+<rect x="0" y="400" width="560" height="40" fill="#0E0B0A"/><rect x="0" y="398" width="560" height="4" fill="#3A2E27"/>
+<path d="M78 400l-30 40h330l-30-40z" fill="#F2C46A" opacity=".07"/>
+</svg></div>
+</div></div>
+
+<div class="band" style="padding-top:8px"><div class="wrap">
+<div class="sec-h"><h2>프로필</h2></div>
+<div class="cards">
+<article class="card"><div class="top"><div class="face" id="face-tin"><svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#2A211D"/><path d="M22 52q0-30 23-32q8-14 12 2q18 4 14 34l-6 24q-14 10-30 0z" fill="#8E2A22"/><path d="M28 58q2 26 17 30q15-4 17-30q-4-14-17-14q-13 0-17 14z" fill="#E2D3B8"/><path d="M26 44q14-8 26 6l-2 18q-14-6-24-2z" fill="#A3352C"/><circle cx="55" cy="62" r="2.6" fill="#C9A24B"/><path d="M16 120q4-26 29-28q25 2 29 28z" fill="#6B3A26"/></svg></div>
+<div><p class="kick">THE BUTCHER</p><h3>틴</h3><p class="role">정육점 사장으로 위장한 청부업자</p></div></div>
+<dl class="spec"><dt>나이 · 키</dt><dd>38세 · 190cm</dd><dt>외형</dt><dd>붉고 뾰족한 머리, 한쪽을 덮는 앞머리, 금안. 가려진 쪽은 빈 눈과 흉터</dd><dt>차림</dt><dd>적갈색 셔츠와 멜빵, 긴 갈색 정육점 앞치마, 부츠</dd><dt>과거</dt><dd>갱단 보스가 거둔 ‘경호견’으로 자라 조직의 영향이 약한 캘리포니아로 떠났다</dd></dl>
+</article>
+<article class="card"><div class="top"><div class="face" id="face-tune"><svg viewBox="0 0 90 120" aria-hidden="true"><rect width="90" height="120" fill="#2A211D"/><path d="M45 8q4 6 2 14q24 2 22 34l-4 26h-40l-4-26q-2-32 22-34q-2-8 2-14z" fill="#8E2A22"/><path d="M66 30q16 20 6 60" stroke="#8E2A22" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M28 54q2 26 17 30q15-4 17-30q-1-12-17-12q-16 0-17 12z" fill="#E2D3B8"/><path d="M27 50h36v6H27z" fill="#8E2A22"/><path d="M34 64q4 2 8 0M48 64q4 2 8 0" stroke="#5A4A3E" stroke-width="1.6" fill="none"/><rect x="38" y="88" width="14" height="4" fill="#14100E"/><path d="M18 120q3-24 27-26q24 2 27 26z" fill="#E9DFCC"/><path d="M34 120l11-22 11 22z" fill="#14100E"/><path d="M43 98h4l1 22h-6z" fill="#8E2A22"/></svg></div>
+<div><p class="kick">THE BODYGUARD</p><h3>튠</h3><p class="role">전직 보디가드, 현 청부업자</p></div></div>
+<dl class="spec"><dt>나이 · 키</dt><dd>26세 · 155cm</dd><dt>생일</dt><dd>12월 25일</dd><dt>외형</dt><dd>붉은 긴 포니테일과 일자 앞머리, 평소엔 실눈. 뜨면 금·청 오드아이. 목에 초커</dd><dt>차림</dt><dd>흰 셔츠에 검은 베스트와 바지, 붉은 넥타이</dd><dt>과거</dt><dd>사이비 교단이 운영한 고아원에서 자랐다. 이후 입양되어 뒷세계에 들어섰다</dd></dl>
+</article>
+</div>
+<div class="facts"><div><small>사는 곳</small><b>오클랜드 피드먼트 킹스턴 애비뉴</b></div><div><small>키 차이</small><b>맨발 기준 35cm</b></div><div><small>서로를 부르는 말</small><b>틴 → ‘튠’, ‘너’ · 튠 → ‘아저씨’</b></div></div>
+</div></div>
+
+<div class="band" style="padding-top:8px"><div class="wrap two">
+<div><div class="row-h"><h2>새로 올라온 그림</h2><a href="#gallery">전체 보기</a></div><div class="thumbs" id="homeArt"></div></div>
+<div><div class="row-h"><h2>최근 소설</h2><a href="#novels">목록 보기</a></div><ol class="nlist" id="homeNov"></ol></div>
+</div></div>
+</section>
+
+<section id="v-gallery" class="view band" hidden><div class="wrap">
+<div class="page-h"><div><p class="kick">GALLERY</p><h1 style="margin-top:8px">갤러리</h1></div><p class="note" id="artCount"></p></div>
+<div class="chips" role="group" aria-label="그림 분류" id="artChips"></div>
+<div class="grid" id="artGrid"></div>
+</div></section>
+
+<section id="v-novels" class="view band" hidden><div class="wrap">
+<div class="page-h"><div><p class="kick">ARCHIVE</p><h1 style="margin-top:8px">소설</h1></div></div>
+<div class="reader-wrap">
+<div style="display:flex;flex-direction:column;gap:16px">
+<label class="f">제목으로 찾기<input type="search" id="novQ" placeholder="예: 시계"></label>
+<div class="chips" role="group" aria-label="소설 분류" id="novChips" style="padding-bottom:12px;margin-bottom:0"></div>
+<ol class="nlist" id="novList"></ol>
+</div>
+<div class="reader" id="reader" hidden>
+<div class="bar"><span id="rMeta"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="rCopy">이 글 링크 복사</button><button class="btn sm" id="fsDown" aria-label="글자 작게">가−</button><button class="btn sm" id="fsUp" aria-label="글자 크게">가+</button></span></div>
+<article><h2 id="rTitle"></h2><div class="orn"></div><div class="body" id="rBody"></div></article>
+<div class="foot"><button class="btn sm" id="rPrev">← 이전 글</button><button class="btn sm" id="rNext">다음 글 →</button></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>틴 오너 미녕 · 튠 오너 상상</span><span>그림과 글의 무단 전재·재배포를 금합니다 · <a href="admin/">오너 관리</a></span></div></footer>
+
+<div class="ov" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle"><div class="box">
+<div class="pic"><img id="lbImg" alt=""></div>
+<div class="side"><h2 id="lbTitle"></h2><p class="note" id="lbMeta" style="margin:0"></p><p id="lbDesc" style="margin:0;color:var(--soft);white-space:pre-wrap"></p>
+<div style="display:flex;gap:8px;margin-top:auto"><button class="btn sm" id="lbPrev" style="flex:1">이전</button><button class="btn sm" id="lbNext" style="flex:1">다음</button></div><button class="btn sm" id="lbCopy">이 그림 링크 복사</button><button class="btn sm" id="lbClose">닫기</button></div>
+</div></div>
+<div class="ov ask" id="share" hidden role="dialog" aria-modal="true" aria-labelledby="shareH"><div class="box"><h2 id="shareH" style="font-size:22px;margin-bottom:12px">링크 복사</h2><p class="note">아래 주소를 선택해서 복사해 주세요.</p><div class="linkbox"><input type="text" id="shareUrl" readonly aria-label="링크 주소"></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button type="button" class="btn" id="shareClose">닫기</button></div></div></div>
+
+<script>
+{
+const ART_CATS=[['both','틴튠'],['tin','틴'],['tune','튠'],['au','AU · IF'],['session','세션']];
+const NOV_CATS=[['daily','일상 소설'],['after','세션 후속 단편'],['au','AU · IF']];
+const lab=(list,k)=>(list.find(x=>x[0]===k)||[k,k])[1];
+const $=id=>document.getElementById(id);
+const h=(tag,attrs,...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(k==='text')e.textContent=v;else if(k==='on')for(const [ev,f] of Object.entries(v))e.addEventListener(ev,f);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids)if(c!=null)e.append(c);return e};
+const str=v=>v==null?'':String(v);
+const okSrc=v=>{v=str(v).trim();return /^(\/?images\/|https:\/\/)[^"'<>\s]+$/.test(v)?v.replace(/^\//,''):''};
+const hid=t=>{let x=5381;for(const c of t)x=((x*33)^c.codePointAt(0))>>>0;return x.toString(36)};
+const byNew=(a,b)=>str(b.date).localeCompare(str(a.date));
+let ART=[],NOV=[],SITE={};
+let artFilter='all',novFilter='all',curNov=null,hashNov=null,hashArt=null,lbIdx=-1,lbList=[];
+let fs=18;try{fs=+localStorage.getItem('tt-fs')||18}catch(e){}
+const status=t=>{const s=$('status');s.textContent=t||'';s.hidden=!t};
+
+const VIEWS=['home','gallery','novels'];
+function route(){let v=decodeURIComponent(location.hash.slice(1))||'home';hashNov=null;
+ if(v.startsWith('read-')){hashNov=v.slice(5);v='novels'}
+ if(v.startsWith('art-')){hashArt=v.slice(4);v='gallery'}
+ if(!VIEWS.includes(v))v='home';
+ for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('.menu a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ render();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function imgEl(it){const src=okSrc(it.image);return src?h('img',{src,alt:str(it.title)||'그림',loading:'lazy'}):h('div',{class:'ph','aria-hidden':'true'})}
+function tile(it,list,i){return h('button',{type:'button',class:'tile','aria-label':(str(it.title)||'그림')+' 크게 보기',on:{click:()=>openLb(list,i)}},imgEl(it),h('span',{class:'cap'},h('span',{text:str(it.title)||'제목 없음'}),h('span',{text:lab(ART_CATS,it.category)})))}
+function novItem(n,on){return h('button',{type:'button',class:'nitem'+(on?' on':''),'aria-current':on?'true':null,on:{click:()=>{location.hash='read-'+n.id}}},h('span',{class:'k',text:lab(NOV_CATS,n.category)}),h('span',{class:'t',text:str(n.title)||'제목 없음'}),h('span',{class:'m',text:str(n.summary)||str(n.date)}))}
+const emptyBox=t=>h('div',{class:'empty',text:t});
+
+function render(){
+ const ha=$('homeArt');ha.replaceChildren(...(ART.length?ART.slice(0,4).map((a,i)=>tile(a,ART,i)):[emptyBox('아직 올라온 그림이 없습니다')]));ha.style.display=ART.length?'':'block';
+ $('homeNov').replaceChildren(...(NOV.length?NOV.slice(0,3).map(n=>h('li',{},novItem(n,false))):[h('li',{},emptyBox('아직 올라온 소설이 없습니다'))]));
+ $('artChips').replaceChildren(...[['all','전체']].concat(ART_CATS).map(([k,l])=>h('button',{type:'button',class:'chip','aria-pressed':String(artFilter===k),text:l,on:{click:()=>{artFilter=k;render()}}})));
+ const shown=artFilter==='all'?ART:ART.filter(a=>a.category===artFilter);
+ $('artCount').textContent='그림 '+shown.length+'점';
+ const g=$('artGrid');g.replaceChildren(...(shown.length?shown.map((a,i)=>tile(a,shown,i)):[emptyBox('이 분류에는 아직 그림이 없습니다')]));g.style.display=shown.length?'':'block';
+ if(hashArt){const i=ART.findIndex(a=>a.id===hashArt);if(i>=0){hashArt=null;openLb(ART,i)}}
+ $('novChips').replaceChildren(...[['all','전체']].concat(NOV_CATS).map(([k,l])=>h('button',{type:'button',class:'chip','aria-pressed':String(novFilter===k),text:l,on:{click:()=>{novFilter=k;render()}}})));
+ const q=$('novQ').value.trim().toLowerCase();
+ const nl=NOV.filter(n=>(novFilter==='all'||n.category===novFilter)&&(!q||str(n.title).toLowerCase().includes(q)));
+ if(hashNov&&NOV.find(n=>n.id===hashNov))curNov=hashNov;
+ if(!NOV.find(n=>n.id===curNov))curNov=nl[0]?nl[0].id:null;
+ $('novList').replaceChildren(...(nl.length?nl.map(n=>h('li',{},novItem(n,n.id===curNov))):[h('li',{},emptyBox(NOV.length?'맞는 소설이 없습니다':'아직 올라온 소설이 없습니다'))]));
+ const n=NOV.find(x=>x.id===curNov);$('reader').hidden=!n;
+ if(n){$('rTitle').textContent=str(n.title)||'제목 없음';$('rMeta').textContent=[lab(NOV_CATS,n.category),str(n.date)].filter(Boolean).join(' · ');
+  const b=$('rBody');b.style.fontSize=fs+'px';b.textContent=str(n.body)||'본문이 비어 있습니다.';
+  const i=NOV.indexOf(n);$('rPrev').disabled=i<=0;$('rNext').disabled=i>=NOV.length-1;
+  $('rPrev').onclick=()=>{if(i>0)location.hash='read-'+NOV[i-1].id};$('rNext').onclick=()=>{if(i<NOV.length-1)location.hash='read-'+NOV[i+1].id}}
+}
+$('novQ').addEventListener('input',render);
+$('fsDown').onclick=()=>{fs=Math.max(14,fs-2);try{localStorage.setItem('tt-fs',fs)}catch(e){}render()};
+$('fsUp').onclick=()=>{fs=Math.min(26,fs+2);try{localStorage.setItem('tt-fs',fs)}catch(e){}render()};
+
+function openLb(list,i){lbList=list;lbIdx=i;drawLb();$('lb').hidden=false;$('lbClose').focus()}
+function drawLb(){const a=lbList[lbIdx];if(!a)return;const src=okSrc(a.image),im=$('lbImg');if(src)im.src=src;else im.removeAttribute('src');im.alt=str(a.title)||'그림';
+ $('lbTitle').textContent=str(a.title)||'제목 없음';$('lbMeta').textContent=[lab(ART_CATS,a.category),str(a.date)].filter(Boolean).join(' · ');$('lbDesc').textContent=str(a.description)}
+const lbStep=d=>{if(!lbList.length)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;drawLb()};
+const closeLb=()=>{$('lb').hidden=true;if(location.hash.startsWith('#art-'))location.hash='gallery'};
+$('lbPrev').onclick=()=>lbStep(-1);$('lbNext').onclick=()=>lbStep(1);$('lbClose').onclick=closeLb;
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});
+$('lb').addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
+
+async function copyLink(hash,btn){const url=location.origin+location.pathname+(hash?'#'+hash:'');
+ try{await navigator.clipboard.writeText(url);const t=btn.textContent;btn.textContent='복사했습니다';setTimeout(()=>btn.textContent=t,1600)}
+ catch(e){$('shareUrl').value=url;$('share').hidden=false;$('shareUrl').focus();$('shareUrl').select()}}
+$('shareClose').onclick=()=>{$('share').hidden=true};
+$('share').addEventListener('keydown',e=>{if(e.key==='Escape')$('share').hidden=true});
+$('copyHere').onclick=e=>copyLink(location.hash.slice(1),e.currentTarget);
+$('rCopy').onclick=e=>{if(curNov)copyLink('read-'+curNov,e.currentTarget)};
+$('lbCopy').onclick=e=>{const a=lbList[lbIdx];if(a)copyLink('art-'+a.id,e.currentTarget)};
+
+/* 대표 · 프로필 사진: 확대와 위치는 관리 화면에서 숫자로 조정 */
+function drawPhotos(){for(const k of ['hero','tin','tune']){const p=SITE[k]||{},src=okSrc(p.photo);if(!src)continue;
+ const x=Math.min(100,Math.max(0,+p.x||50)),y=Math.min(100,Math.max(0,+p.y||50)),z=Math.min(300,Math.max(100,+p.zoom||100))/100;
+ const img=h('img',{src,alt:(k==='hero'?'대표':k==='tin'?'틴 프로필':'튠 프로필')+' 사진',class:'ph-img'});
+ img.style.objectPosition=x+'% '+y+'%';img.style.transformOrigin=x+'% '+y+'%';img.style.transform='scale('+z+')';
+ $('face-'+k).replaceChildren(img)}}
+
+const get=p=>fetch(p,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+Promise.all([get('content/site.json'),get('content/gallery.json'),get('content/novels.json')]).then(([s,g,n])=>{
+ SITE=s&&typeof s==='object'?s:{};
+ const vis=x=>x&&typeof x==='object'&&x.public!==false;
+ ART=(Array.isArray(g.items)?g.items:[]).filter(vis).map(a=>({...a,id:hid(str(a.title)+'|'+str(a.date)+'|'+str(a.image))})).sort(byNew);
+ NOV=(Array.isArray(n.items)?n.items:[]).filter(vis).map(x=>({...x,id:hid(str(x.title)+'|'+str(x.date))})).sort(byNew);
+ drawPhotos();render();
+}).catch(()=>status('내용을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'));
+route();
+}
+</script>
+</body>
+</html>
